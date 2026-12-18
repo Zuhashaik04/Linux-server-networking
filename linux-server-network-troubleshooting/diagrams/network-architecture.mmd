@@ -1,0 +1,24 @@
+flowchart LR
+    Client["Client Machine"] --> Network["Lab Network (NAT / Host-Only / VPC)"]
+    Network --> Server1["Linux Server 1"]
+
+    subgraph Server1Services["Linux Server 1 Roles"]
+        direction TB
+        S1_SSH["SSH Service"]
+        S1_DNS["DNS Configuration"]
+        S1_UFW["Firewall (UFW)"]
+        S1_SVC["System Services"]
+        S1_SCR["Diagnostic Scripts"]
+    end
+
+    Server1 --> Server1Services
+    Server1 --> Server2["Linux Server 2"]
+
+    subgraph Server2Services["Linux Server 2 Roles"]
+        direction TB
+        S2_NET["Network Services"]
+        S2_TEST["Connectivity Testing"]
+        S2_LOG["Log Analysis"]
+    end
+
+    Server2 --> Server2Services

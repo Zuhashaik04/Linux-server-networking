@@ -1,0 +1,34 @@
+# ==============================================================================
+# System Package Requirements (Ubuntu 22.04 LTS / 24.04 LTS)
+# ==============================================================================
+# NOTE: This is NOT a Python pip requirements file. It documents the Ubuntu APT
+# packages used across the administration guides, networking labs, and scripts.
+#
+# Install all core and optional packages on Ubuntu 22.04 / 24.04 LTS:
+#
+#   sudo apt update
+#   sudo apt install -y openssh-server ufw dnsutils traceroute netcat-openbsd lsof curl tshark tcpdump
+#
+# Optional (for GUI packet capture on desktop/VM and legacy netstat/ifconfig):
+#
+#   sudo apt install -y wireshark net-tools
+# ==============================================================================
+
+# --- Core SSH and Firewall ---
+# openssh-server    # SSH daemon for remote administration labs
+# ufw               # Uncomplicated Firewall for host firewall configuration
+
+# --- DNS and Connectivity Diagnostics ---
+# dnsutils          # Provides dig and nslookup (bind9-dnsutils)
+# traceroute        # Layer-3 path tracing (ICMP/UDP)
+# netcat-openbsd    # nc command for TCP port checks and banner testing
+# lsof              # List open files and network sockets
+# curl              # HTTP/HTTPS connectivity and header inspection
+
+# --- Packet Analysis ---
+# wireshark         # GUI packet analyzer (install on desktop/VM with GUI)
+# tshark            # Headless CLI Wireshark capture and filter tool
+# tcpdump           # Lightweight CLI packet capture tool
+
+# --- Optional / Legacy Compatibility ---
+# net-tools         # Optional legacy tools (ifconfig, netstat, route); prefer iproute2 (ip, ss)

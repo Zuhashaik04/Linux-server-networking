@@ -1,0 +1,74 @@
+# ==============================================================================
+# Safe OpenSSH Server Drop-In Configuration Example
+# ==============================================================================
+# Target path on Ubuntu 22.04 / 24.04 LTS:
+#   /etc/ssh/sshd_config.d/99-lab-hardening.conf
+#
+# IMPORTANT SAFETY WORKFLOW BEFORE APPLYING:
+#   1. Back up your main SSH configuration first:
+#        sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+#   2. Place changes in a drop-in file under /etc/ssh/sshd_config.d/ rather than
+#      overwriting /etc/ssh/sshd_config directly.
+#   3. Keep PasswordAuthentication set to "yes" until you have:
+#        - Installed your SSH public key (~/.ssh/authorized_keys, chmod 600)
+#        - Verified key-based login in a NEW, SEPARATE SSH terminal session
+#   4. Validate configuration syntax before applying:
+#        sudo sshd -t
+#   5. Keep an existing root/sudo SSH session open while testing!
+#   6. Reload (do NOT restart) the service only after `sudo sshd -t` passes:
+#        sudo systemctl reload ssh
+#
+# UBUNTU 24.04 LTS SOCKET ACTIVATION NOTE:
+#   Ubuntu 24.04 LTS uses systemd socket activation (ssh.socket) by default.
+#   Changing `Port` in sshd_config alone will NOT change the listening port
+#   unless you also configure an ssh.socket drop-in override:
+#     sudo systemctl edit ssh.socket
+#     # Add:
+#     #   [Socket]
+#     #   ListenStream=
+#     #   ListenStream=22
+#     sudo systemctl daemon-reload
+#     sudo systemctl restart ssh.socket
+# ==============================================================================
+
+# Listening port (keep default 22 until you update UFW and ssh.socket if on 24.04)
+Port 22
+
+# Use IPv4 and IPv6 ("inet" for IPv4-only, "any" for both)
+AddressFamily any
+
+# Explicitly prevent direct root password or root SSH login
+PermitRootLogin no
+
+# Public key authentication enabled
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+
+# SAFE DEFAULT: Keep password authentication enabled initially so you do not
+# lock yourself out before confirming SSH key login in a separate session.
+# Only switch to "no" AFTER confirming key-based login works in a second session.
+PasswordAuthentication yes
+# PasswordAuthentication no
+
+# Disable empty passwords and legacy challenge-response/host-based auth
+PermitEmptyPasswords no
+KbdInteractiveAuthentication no
+HostbasedAuthentication no
+
+# Limit authentication attempts and grace window
+MaxAuthTries 4
+LoginGraceTime 30
+
+# Keep idle connections monitored cleanly
+ClientAliveInterval 300
+ClientAliveCountMax 2
+
+# Disable X11 forwarding on headless servers unless explicitly needed
+X11Forwarding no
+
+# Logging verbosity for /var/log/auth.log diagnostics
+SyslogFacility AUTH
+LogLevel VERBOSE
+
+# Restrict SSH access to specific lab users (uncomment and customize for your lab)
+# AllowUsers labadmin ubuntu
